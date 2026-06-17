@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CogniRepo — Local Cognitive Infrastructure for AI Agents</title>
-  <meta name="description" content="CogniRepo gives AI agents persistent semantic memory, a knowledge graph, AST indexing, and an MCP server — so they stop forgetting everything between sessions." />
+  <meta name="description" content="CogniRepo gives AI agents persistent semantic memory, a knowledge graph, AST indexing, BM25 retrieval, and 34 MCP tools — so they stop forgetting everything between sessions. 50-80% token reduction. Offline." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
@@ -15,20 +15,24 @@
 <!-- ───── NAV ───── -->
 <nav class="nav" id="nav">
   <div class="nav-inner">
-    <a href="#" class="nav-logo">
+    <a href="index.html" class="nav-logo">
       <span class="logo-icon">⬡</span>
       <span>CogniRepo</span>
     </a>
     <div class="nav-links">
       <a href="#how-it-works">How it works</a>
       <a href="#features">Features</a>
-      <a href="#architecture">Architecture</a>
-      <a href="#results">Results</a>
+      <a href="#tools">Tools</a>
+      <a href="#recognition">Recognition</a>
+      <a href="changelog.html" class="nav-link-changelog">Changelog</a>
       <a href="https://github.com/ashlesh-t/cognirepo" target="_blank" class="btn btn-outline">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.165 6.839 9.489.5.092.682-.217.682-.482 0-.237-.009-.868-.014-1.703-2.782.604-3.369-1.341-3.369-1.341-.454-1.154-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.741 0 .267.18.578.688.48C19.138 20.161 22 16.416 22 12c0-5.523-4.477-10-10-10z"/></svg>
         GitHub
       </a>
     </div>
+    <button class="nav-hamburger" id="navHamburger" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
   </div>
 </nav>
 
@@ -38,8 +42,17 @@
   <div class="grid-bg"></div>
   <div class="hero-glow glow-1"></div>
   <div class="hero-glow glow-2"></div>
+  <div class="hero-glow glow-3"></div>
 
   <div class="hero-inner">
+    <div class="hero-badges reveal">
+      <span class="badge badge-version">v1.1.3 · Latest</span>
+      <span class="badge badge-mit">MIT License</span>
+      <span class="badge badge-pypi">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12.001 1C5.925 1 1 5.477 1 10.99c0 2.832 1.304 5.37 3.373 7.095L2.1 23l4.94-2.455A11.94 11.94 0 0012 21.98c6.075 0 11-4.477 11-9.99C23 5.477 18.076 1 12.001 1z"/></svg>
+        on PyPI
+      </span>
+    </div>
     <div class="badge reveal">v1.0.0 · Open Source · MIT</div>
     <h1 class="hero-title reveal reveal-delay-1">
       Local Cognitive<br/>
@@ -47,15 +60,20 @@
       for AI Agents
     </h1>
     <p class="hero-sub reveal reveal-delay-2">
-      CogniRepo gives AI agents persistent semantic memory, a knowledge graph, AST indexing,
-      and an MCP server — so they stop forgetting everything between sessions.
+      CogniRepo gives AI agents persistent semantic memory, a knowledge graph,
+      AST indexing, BM25 retrieval, and <strong>34 MCP tools</strong> — so they stop
+      forgetting everything between sessions. No API required. Fully offline.
     </p>
     <div class="hero-actions reveal reveal-delay-3">
       <a href="https://github.com/ashlesh-t/cognirepo" target="_blank" class="btn btn-primary">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.165 6.839 9.489.5.092.682-.217.682-.482 0-.237-.009-.868-.014-1.703-2.782.604-3.369-1.341-3.369-1.341-.454-1.154-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.741 0 .267.18.578.688.48C19.138 20.161 22 16.416 22 12c0-5.523-4.477-10-10-10z"/></svg>
         View on GitHub
       </a>
-      <a href="#how-it-works" class="btn btn-ghost">See how it works ↓</a>
+      <a href="https://pypi.org/project/cognirepo/" target="_blank" class="btn btn-secondary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        pip install cognirepo
+      </a>
+      <a href="#how-it-works" class="btn btn-ghost">How it works ↓</a>
     </div>
 
     <div class="hero-code reveal reveal-delay-4">
@@ -65,15 +83,17 @@
         <span class="dot dot-green"></span>
         <span class="code-bar-title">terminal</span>
       </div>
-      <pre class="code-block"><span class="c-comment"># One-command setup</span>
+      <pre class="code-block"><span class="c-comment"># ~50 MB install — no PyTorch, no CUDA required</span>
 <span class="c-cmd">pip install</span> <span class="c-str">cognirepo</span>
+
+<span class="c-comment"># One-command setup: init + index + MCP config</span>
 <span class="c-cmd">cognirepo setup</span>
 
-<span class="c-comment"># Index your codebase</span>
-<span class="c-cmd">cognirepo index-repo</span> <span class="c-str">.</span>
+<span class="c-comment"># Start the MCP server — Claude, Cursor, VS Code, Gemini</span>
+<span class="c-cmd">cognirepo prime</span>
 
-<span class="c-comment"># Start the MCP server — works with Claude, Cursor, Gemini</span>
-<span class="c-cmd">cognirepo prime</span></pre>
+<span class="c-comment"># Or use uvx (no install needed)</span>
+<span class="c-cmd">uvx cognirepo prime</span></pre>
     </div>
   </div>
 
@@ -87,23 +107,88 @@
 <section class="stats-bar">
   <div class="stats-inner">
     <div class="stat reveal">
-      <span class="stat-num" data-target="75">0</span><span class="stat-suffix">%</span>
-      <span class="stat-label">token overhead cut</span>
+      <span class="stat-num" data-target="80">0</span><span class="stat-suffix">%</span>
+      <span class="stat-label">token reduction</span>
     </div>
     <div class="stat-divider"></div>
     <div class="stat reveal reveal-delay-1">
-      <span class="stat-num" data-target="4">0</span><span class="stat-suffix">x</span>
-      <span class="stat-label">faster context retrieval</span>
+      <span class="stat-num" data-target="34">0</span><span class="stat-suffix"></span>
+      <span class="stat-label">MCP tools</span>
     </div>
     <div class="stat-divider"></div>
     <div class="stat reveal reveal-delay-2">
-      <span class="stat-num" data-target="384">0</span><span class="stat-suffix">d</span>
-      <span class="stat-label">embedding vectors</span>
+      <span class="stat-num" data-target="50">0</span><span class="stat-suffix">MB</span>
+      <span class="stat-label">install size</span>
     </div>
     <div class="stat-divider"></div>
     <div class="stat reveal reveal-delay-3">
-      <span class="stat-num" data-target="3">0</span><span class="stat-suffix"></span>
-      <span class="stat-label">AI agents supported</span>
+      <span class="stat-num" data-target="5">0</span><span class="stat-suffix"></span>
+      <span class="stat-label">registries listed</span>
+    </div>
+  </div>
+</section>
+
+<!-- ───── RECOGNITION ───── -->
+<section class="recognition-section" id="recognition">
+  <div class="container">
+    <div class="recognition-label reveal">Featured in</div>
+    <div class="recognition-grid reveal reveal-delay-1">
+
+      <a href="https://glama.ai/mcp/servers/ashlesh-t/cognirepo" target="_blank" class="recognition-card">
+        <div class="recognition-icon glama-icon">
+          <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="2"/><path d="M10 16a6 6 0 1012 0 6 6 0 00-12 0z" fill="currentColor" opacity="0.3"/><circle cx="16" cy="16" r="3" fill="currentColor"/></svg>
+        </div>
+        <div class="recognition-info">
+          <div class="recognition-name">Glama MCP</div>
+          <div class="recognition-desc">MCP Server Registry</div>
+        </div>
+        <div class="recognition-arrow">→</div>
+      </a>
+
+      <a href="https://registry.modelcontextprotocol.io/?q=cognirepo" target="_blank" class="recognition-card">
+        <div class="recognition-icon mcp-icon">
+          <svg viewBox="0 0 32 32" fill="none"><rect x="4" y="4" width="24" height="24" rx="6" stroke="currentColor" stroke-width="2"/><path d="M10 16h12M16 10v12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+        <div class="recognition-info">
+          <div class="recognition-name">MCP Registry</div>
+          <div class="recognition-desc">modelcontextprotocol.io</div>
+        </div>
+        <div class="recognition-arrow">→</div>
+      </a>
+
+      <a href="https://www.pulsemcp.com/servers/ashlesh-t-cognirepo" target="_blank" class="recognition-card">
+        <div class="recognition-icon pulse-icon">
+          <svg viewBox="0 0 32 32" fill="none"><path d="M4 16h6l4-8 4 16 4-8h6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="recognition-info">
+          <div class="recognition-name">PulseMCP</div>
+          <div class="recognition-desc">MCP Server Directory</div>
+        </div>
+        <div class="recognition-arrow">→</div>
+      </a>
+
+      <a href="https://policylayer.com/tools/ashlesh-t-cognirepo/episodic-search" target="_blank" class="recognition-card">
+        <div class="recognition-icon policy-icon">
+          <svg viewBox="0 0 32 32" fill="none"><path d="M16 4l10 6v12l-10 6L6 22V10l10-6z" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="16" r="3" fill="currentColor"/></svg>
+        </div>
+        <div class="recognition-info">
+          <div class="recognition-name">PolicyLayer</div>
+          <div class="recognition-desc">AI Tools Directory</div>
+        </div>
+        <div class="recognition-arrow">→</div>
+      </a>
+
+      <a href="https://pypi.org/project/cognirepo/" target="_blank" class="recognition-card">
+        <div class="recognition-icon pypi-icon">
+          <svg viewBox="0 0 32 32" fill="none"><path d="M16 4C9.373 4 4 9.373 4 16s5.373 12 12 12 12-5.373 12-12S22.627 4 16 4z" stroke="currentColor" stroke-width="2"/><path d="M12 12h8M12 16h6M12 20h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+        <div class="recognition-info">
+          <div class="recognition-name">PyPI</div>
+          <div class="recognition-desc">Python Package Index</div>
+        </div>
+        <div class="recognition-arrow">→</div>
+      </a>
+
     </div>
   </div>
 </section>
@@ -125,8 +210,8 @@
         <div class="step-num">01</div>
         <div class="step-body">
           <h3>Index your codebase</h3>
-          <p>AST parser extracts symbols, call graphs, and doc strings across Python, JS, TS, Go, Rust, Java. Stored in a FAISS vector index + NetworkX knowledge graph.</p>
-          <code class="inline-code">cognirepo index-repo .</code>
+          <p>AST parser (tree-sitter) extracts symbols, call graphs, and docstrings across Python, JS, TS, Go, Rust, Java. Stored in a FAISS vector index + NetworkX knowledge graph + BM25 full-text index. Atomic writes — crash-safe at any size.</p>
+          <code class="inline-code">cognirepo setup</code>
         </div>
       </div>
       <div class="step-connector reveal"></div>
@@ -134,8 +219,8 @@
         <div class="step-num">02</div>
         <div class="step-body">
           <h3>AI agents query via MCP</h3>
-          <p>The MCP server exposes 20+ tools. Agents call <code>context_pack()</code> to get packed, token-efficient context instead of reading raw files.</p>
-          <code class="inline-code">context_pack("how does auth work?")</code>
+          <p>The MCP server exposes <strong>34 tools</strong>. Agents call <code>get_agent_bootstrap()</code> for a single-call session start (~300 tokens vs ~900 for 4 calls), then <code>context_pack()</code> for packed, token-efficient context.</p>
+          <code class="inline-code">get_agent_bootstrap() → resume in one call</code>
         </div>
       </div>
       <div class="step-connector reveal reveal-delay-1"></div>
@@ -143,7 +228,7 @@
         <div class="step-num">03</div>
         <div class="step-body">
           <h3>Memory persists between sessions</h3>
-          <p>Decisions, errors, episode logs, and user preferences survive session boundaries. Next agent picks up exactly where the last one stopped.</p>
+          <p>Decisions, errors, episode logs, and user preferences survive session boundaries. Encrypted at rest with Fernet. Cross-process FAISS freshness — multiple agents share the same memory without stale snapshots.</p>
           <code class="inline-code">get_last_context() → resume instantly</code>
         </div>
       </div>
@@ -164,8 +249,8 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
         </div>
         <h3>Semantic Memory</h3>
-        <p>FAISS-powered vector store with all-MiniLM-L6-v2 embeddings. Similarity search across codebase symbols, docs, and episodic logs. Cold-start degrades gracefully to pure vector search.</p>
-        <div class="feature-tag">FAISS · 384-dim</div>
+        <p>FAISS-powered vector store with ONNX embeddings (~50 MB — no PyTorch, no CUDA). Similarity search across codebase symbols, docs, and episodic logs. Cross-process freshness via mtime checks.</p>
+        <div class="feature-tag">FAISS · ONNX · 384-dim</div>
       </div>
 
       <div class="feature-card reveal reveal-delay-1">
@@ -173,8 +258,8 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="2"/><circle cx="4" cy="6" r="2"/><circle cx="20" cy="6" r="2"/><circle cx="4" cy="18" r="2"/><circle cx="20" cy="18" r="2"/><line x1="6" y1="7" x2="10" y2="10.5"/><line x1="18" y1="7" x2="14" y2="10.5"/><line x1="6" y1="17" x2="10" y2="13.5"/><line x1="18" y1="17" x2="14" y2="13.5"/></svg>
         </div>
         <h3>Knowledge Graph</h3>
-        <p>NetworkX DiGraph tracks IMPORTS / CALLS_API / SHARES_SCHEMA / CHILD_OF edges across repos. Multi-repo org graph with cross-service traversal. AI agents add DISCOVERED edges dynamically.</p>
-        <div class="feature-tag">NetworkX · Multi-repo</div>
+        <p>NetworkX DiGraph tracks IMPORTS / CALLS / INHERITS / CALLS_API / DEFINED_IN / QUERIED_WITH edges across repos. Multi-repo org graph with cross-service traversal. AI agents add DISCOVERED edges dynamically.</p>
+        <div class="feature-tag">NetworkX · Multi-repo · Encrypted</div>
       </div>
 
       <div class="feature-card reveal reveal-delay-2">
@@ -182,17 +267,17 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
         </div>
         <h3>AST Indexer</h3>
-        <p>Tree-sitter parses Python, JS, TS, Go, Rust, Java. Extracts functions, classes, symbols, and call relationships. <code>lookup_symbol()</code> finds any symbol across the whole repo in milliseconds.</p>
-        <div class="feature-tag">tree-sitter · 6 languages</div>
+        <p>Tree-sitter parses Python, JS, TS, Go, Rust, Java. Extracts functions, classes, symbols, decorators, base classes, arrow functions, and call relationships. Atomic writes (tmp + <code>os.replace</code> + fsync) — never corrupts on crash.</p>
+        <div class="feature-tag">tree-sitter · 6 languages · Crash-safe</div>
       </div>
 
       <div class="feature-card reveal">
         <div class="feature-icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
         </div>
-        <h3>MCP Server</h3>
-        <p>FastMCP stdio transport exposes 20+ tools. Works with Claude Code, Cursor, Gemini — any agent that speaks Model Context Protocol. Stateless tools, composable at the caller level.</p>
-        <div class="feature-tag">FastMCP · stdio</div>
+        <h3>MCP Server — 34 Tools</h3>
+        <p>FastMCP stdio transport exposes 34 tools. Works with Claude Code, Cursor, VS Code Copilot, Gemini — any agent that speaks Model Context Protocol. <code>get_agent_bootstrap()</code> cuts session start from 4 calls to 1.</p>
+        <div class="feature-tag">FastMCP · stdio · uvx compatible</div>
       </div>
 
       <div class="feature-card reveal reveal-delay-1">
@@ -200,8 +285,8 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
         </div>
         <h3>Episodic Memory</h3>
-        <p>Timestamped log of decisions, errors, and milestones. <code>episodic_search()</code> lets agents recall past bugs and solutions. <code>record_decision()</code> writes architectural choices that survive forever.</p>
-        <div class="feature-tag">Persistent · Searchable</div>
+        <p>Timestamped log of decisions, errors, and milestones — searchable by BM25 + time range. <code>record_decision()</code> writes architectural choices that survive forever. <code>supersede_learning()</code> replaces stale knowledge in one call.</p>
+        <div class="feature-tag">BM25 · Time-range · Persistent</div>
       </div>
 
       <div class="feature-card reveal reveal-delay-2">
@@ -209,8 +294,35 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
         </div>
         <h3>Hybrid Retrieval</h3>
-        <p>Blends vector score (0.5) + graph score (0.3) + behaviour score (0.2). Confidence gate filters noise — code hits must score ≥0.25 or retrieval returns a structured failure, never README noise.</p>
-        <div class="feature-tag">Weighted blend · Config-overridable</div>
+        <p>Blends vector score (0.5) + graph score (0.3) + behaviour score (0.2). BM25 as episodic side-channel and embedding-failure fallback. Confidence gate — code hits must score ≥0.25 or retrieval returns a structured failure, never README noise.</p>
+        <div class="feature-tag">3-signal blend · BM25 · Config-tunable</div>
+      </div>
+
+      <div class="feature-card reveal">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3>Security & Reliability</h3>
+        <p>Fernet AES-128-CBC encryption at rest, secrets in OS keychain. Circuit breaker monitors RSS and degrades gracefully before OOM. Idle resource eviction frees ~400 MB after configurable TTL. OOM-safe at any repo size.</p>
+        <div class="feature-tag">Fernet · Circuit-breaker · OOM-safe</div>
+      </div>
+
+      <div class="feature-card reveal reveal-delay-1">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <h3>Org-Wide Search</h3>
+        <p><code>org_wide_search()</code> spans all registered repos in one query. Cross-service call graph maps how microservices call each other. <code>cognirepo org rewire</code> repairs CALLS_API edges missed by indexing order.</p>
+        <div class="feature-tag">Multi-repo · Service topology</div>
+      </div>
+
+      <div class="feature-card reveal reveal-delay-2">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M6 20v-2a4 4 0 014-4h4a4 4 0 014 4v2"/></svg>
+        </div>
+        <h3>Behaviour Tracking</h3>
+        <p>Opt-in query recording across <code>context_pack</code>, <code>lookup_symbol</code>, <code>who_calls</code>, and more. Feedback scores propagate to vector store with temporal decay. Auto-summarizes interaction style every 10 queries.</p>
+        <div class="feature-tag">Opt-in · Encrypted · Privacy-first</div>
       </div>
 
     </div>
@@ -228,7 +340,6 @@
     </p>
 
     <div class="arch-diagram reveal reveal-delay-3">
-      <!-- PLACEHOLDER — drop your architecture image at public/assets/architecture.png -->
       <div class="arch-placeholder">
         <img
           src="public/assets/architecture.svg"
@@ -237,30 +348,29 @@
           onerror="this.parentElement.classList.add('no-img')"
         />
         <div class="arch-placeholder-inner">
-          <div class="arch-label-top">AI Agents (Claude · Cursor · Gemini)</div>
+          <div class="arch-label-top">AI Agents (Claude · Cursor · VS Code · Gemini)</div>
           <div class="arch-row">
-            <div class="arch-box arch-mcp">MCP Server<br/><small>FastMCP · stdio</small></div>
+            <div class="arch-box arch-mcp">MCP Server<br/><small>FastMCP · stdio · 34 tools</small></div>
           </div>
           <div class="arch-arrows">
             <div class="arch-arrow"></div>
             <div class="arch-arrow"></div>
             <div class="arch-arrow"></div>
+            <div class="arch-arrow"></div>
           </div>
-          <div class="arch-row arch-row-3">
-            <div class="arch-box arch-mem">Semantic Memory<br/><small>FAISS · 384d</small></div>
+          <div class="arch-row arch-row-4">
+            <div class="arch-box arch-mem">Semantic Memory<br/><small>FAISS · ONNX</small></div>
             <div class="arch-box arch-graph">Knowledge Graph<br/><small>NetworkX</small></div>
             <div class="arch-box arch-ast">AST Index<br/><small>tree-sitter</small></div>
+            <div class="arch-box arch-bm25">BM25 Index<br/><small>Episodic</small></div>
           </div>
           <div class="arch-line"></div>
           <div class="arch-row">
-            <div class="arch-box arch-storage">Storage: <code>.cognirepo/</code></div>
+            <div class="arch-box arch-storage">Storage: <code>.cognirepo/</code> · Fernet encrypted</div>
           </div>
           <div class="arch-label-top arch-label-bottom">Your Codebase</div>
         </div>
       </div>
-      <p class="arch-caption">
-        Replace <code>public/assets/architecture.svg</code> with a custom graphic anytime.
-      </p>
     </div>
 
     <div class="retrieval-formula reveal">
@@ -274,72 +384,28 @@
         <span class="f-op">+</span>
         <span class="f-weight">0.2</span> <span class="f-op">×</span> <span class="f-term">behaviour_score</span>
       </div>
+      <div class="formula-note">BM25 runs as episodic side-channel and embedding-failure fallback · weights config-overridable</div>
     </div>
   </div>
 </section>
 
-<!-- ───── RESULTS ───── -->
-<section class="section section-dark" id="results">
-  <div class="container">
-    <div class="section-label reveal">Results</div>
-    <h2 class="section-title reveal reveal-delay-1">What it actually <span class="gradient-text">delivers</span></h2>
-
-    <div class="results-grid">
-
-      <div class="result-card reveal">
-        <div class="result-icon">⚡</div>
-        <h3>75% token reduction</h3>
-        <p>Agents retrieve only relevant, packed context instead of dumping entire files. <code>context_pack()</code> greedily fills a token budget — no wasted context window.</p>
-      </div>
-
-      <div class="result-card reveal reveal-delay-1">
-        <div class="result-icon">🔁</div>
-        <h3>Zero cold-start friction</h3>
-        <p><code>get_last_context()</code> + <code>get_session_brief()</code> restore full session state in &lt;1s. New agent picks up mid-thought from where the previous one stopped.</p>
-      </div>
-
-      <div class="result-card reveal reveal-delay-2">
-        <div class="result-icon">🧠</div>
-        <h3>Cross-agent memory sharing</h3>
-        <p>Snapshots at <code>~/.cognirepo/&lt;repo&gt;/last_context.json</code> are shared across Claude, Gemini, and Cursor running on the same machine simultaneously.</p>
-      </div>
-
-      <div class="result-card reveal">
-        <div class="result-icon">🌐</div>
-        <h3>Org-wide codebase search</h3>
-        <p><code>org_wide_search()</code> spans all registered repos in one query. Cross-service call graph traversal maps how microservices call each other — discovered dynamically by agents.</p>
-      </div>
-
-      <div class="result-card reveal reveal-delay-1">
-        <div class="result-icon">🛡️</div>
-        <h3>OOM-safe at any repo size</h3>
-        <p>Circuit breaker in <code>memory/circuit_breaker.py</code> monitors RSS and opens before the process OOMs. Degrades gracefully to pure vector search when graph is unavailable.</p>
-      </div>
-
-      <div class="result-card reveal reveal-delay-2">
-        <div class="result-icon">🔍</div>
-        <h3>Symbol lookup in milliseconds</h3>
-        <p>AST reverse index maps every function, class, and symbol to its exact file:line. <code>lookup_symbol("fn")</code> is faster than any grep — no scanning, direct O(1) lookup.</p>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- ───── DEMO / TOOLS ───── -->
-<section class="section" id="demo">
+<!-- ───── TOOLS ───── -->
+<section class="section section-dark" id="tools">
   <div class="container">
     <div class="section-label reveal">MCP Tools</div>
-    <h2 class="section-title reveal reveal-delay-1">20+ tools, one <span class="gradient-text">protocol</span></h2>
+    <h2 class="section-title reveal reveal-delay-1">34 tools, one <span class="gradient-text">protocol</span></h2>
+    <p class="section-sub reveal reveal-delay-2">
+      All tools accept <code>repo_path</code> — one server process can serve multiple repos without cross-repo data leaks.
+    </p>
 
     <div class="tools-list">
       <div class="tool-group reveal">
         <div class="tool-group-label">Session</div>
         <div class="tool-chips">
+          <span class="chip chip-highlight" title="Single-call session start: ~300 tokens vs ~900">get_agent_bootstrap()</span>
           <span class="chip">get_session_brief()</span>
           <span class="chip">get_last_context()</span>
-          <span class="chip">get_user_profile()</span>
-          <span class="chip">get_error_patterns()</span>
+          <span class="chip">get_session_history()</span>
         </div>
       </div>
       <div class="tool-group reveal reveal-delay-1">
@@ -349,6 +415,12 @@
           <span class="chip">who_calls()</span>
           <span class="chip">context_pack()</span>
           <span class="chip">architecture_overview()</span>
+          <span class="chip">subgraph()</span>
+          <span class="chip">dependency_graph()</span>
+          <span class="chip">semantic_search_code()</span>
+          <span class="chip">explain_change()</span>
+          <span class="chip">find_symbol_path()</span>
+          <span class="chip">get_service_endpoints()</span>
         </div>
       </div>
       <div class="tool-group reveal reveal-delay-2">
@@ -359,6 +431,8 @@
           <span class="chip">log_episode()</span>
           <span class="chip">episodic_search()</span>
           <span class="chip">record_decision()</span>
+          <span class="chip chip-highlight" title="Deprecate and replace stale memory in one call">supersede_learning()</span>
+          <span class="chip">search_token()</span>
         </div>
       </div>
       <div class="tool-group reveal reveal-delay-3">
@@ -367,21 +441,38 @@
           <span class="chip">org_wide_search()</span>
           <span class="chip">org_dependencies()</span>
           <span class="chip">cross_repo_traverse()</span>
+          <span class="chip">cross_repo_search()</span>
           <span class="chip">link_repos()</span>
-          <span class="chip">dependency_graph()</span>
+          <span class="chip">list_org_context()</span>
+        </div>
+      </div>
+      <div class="tool-group reveal">
+        <div class="tool-group-label">Diagnostics</div>
+        <div class="tool-chips">
+          <span class="chip">graph_stats()</span>
+          <span class="chip">search_docs()</span>
+        </div>
+      </div>
+      <div class="tool-group reveal reveal-delay-1">
+        <div class="tool-group-label">User Profile</div>
+        <div class="tool-chips">
+          <span class="chip">get_user_profile()</span>
+          <span class="chip">record_user_preference()</span>
+          <span class="chip">record_error()</span>
+          <span class="chip">get_error_patterns()</span>
         </div>
       </div>
     </div>
 
     <div class="cta-box reveal">
       <h3>Ready to give your AI agents a memory?</h3>
-      <p>One pip install. One cognirepo setup. Works with Claude Code, Cursor, and Gemini out of the box.</p>
+      <p>One pip install. One <code>cognirepo setup</code>. Works with Claude Code, Cursor, VS Code, and Gemini out of the box. No API key. No cloud. Fully local.</p>
       <div class="cta-actions">
         <a href="https://github.com/ashlesh-t/cognirepo" target="_blank" class="btn btn-primary">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.165 6.839 9.489.5.092.682-.217.682-.482 0-.237-.009-.868-.014-1.703-2.782.604-3.369-1.341-3.369-1.341-.454-1.154-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.741 0 .267.18.578.688.48C19.138 20.161 22 16.416 22 12c0-5.523-4.477-10-10-10z"/></svg>
           Star on GitHub
         </a>
-        <a href="https://github.com/ashlesh-t/cognirepo#readme" target="_blank" class="btn btn-ghost">Read the docs →</a>
+        <a href="changelog.html" class="btn btn-ghost">View Changelog →</a>
       </div>
     </div>
   </div>
@@ -395,12 +486,23 @@
         <span class="logo-icon">⬡</span>
         CogniRepo
       </span>
-      <span class="footer-copy">MIT · Built by <a href="https://github.com/ashlesh-t" target="_blank">ashlesh-t</a></span>
+      <span class="footer-copy">MIT · Built by <a href="https://github.com/ashlesh-t" target="_blank">ashlesh-t</a> · v1.1.3</span>
     </div>
-    <div class="footer-right">
-      <a href="https://github.com/ashlesh-t/cognirepo" target="_blank">GitHub</a>
-      <a href="https://github.com/ashlesh-t/cognirepo/issues" target="_blank">Issues</a>
-      <a href="https://github.com/ashlesh-t/cognirepo#readme" target="_blank">Docs</a>
+    <div class="footer-links-group">
+      <div class="footer-col">
+        <div class="footer-col-label">Project</div>
+        <a href="https://github.com/ashlesh-t/cognirepo" target="_blank">GitHub</a>
+        <a href="https://github.com/ashlesh-t/cognirepo/issues" target="_blank">Issues</a>
+        <a href="https://pypi.org/project/cognirepo/" target="_blank">PyPI</a>
+        <a href="changelog.html">Changelog</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-label">Listed on</div>
+        <a href="https://glama.ai/mcp/servers/ashlesh-t/cognirepo" target="_blank">Glama MCP</a>
+        <a href="https://registry.modelcontextprotocol.io/?q=cognirepo" target="_blank">MCP Registry</a>
+        <a href="https://www.pulsemcp.com/servers/ashlesh-t-cognirepo" target="_blank">PulseMCP</a>
+        <a href="https://policylayer.com/tools/ashlesh-t-cognirepo/episodic-search" target="_blank">PolicyLayer</a>
+      </div>
     </div>
   </div>
 </footer>
