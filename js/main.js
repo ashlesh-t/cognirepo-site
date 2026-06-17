@@ -4,6 +4,19 @@ window.addEventListener('scroll', () => {
   nav.classList.toggle('scrolled', window.scrollY > 20);
 }, { passive: true });
 
+/* ── Hamburger menu (mobile) ── */
+const hamburger = document.getElementById('navHamburger');
+const navLinks = document.querySelector('.nav-links');
+if (hamburger && navLinks) {
+  hamburger.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('nav-open');
+    hamburger.setAttribute('aria-expanded', open);
+  });
+  document.addEventListener('click', (e) => {
+    if (!nav.contains(e.target)) navLinks.classList.remove('nav-open');
+  });
+}
+
 /* ── Scroll reveal ── */
 const revealObserver = new IntersectionObserver(
   (entries) => {
@@ -14,18 +27,17 @@ const revealObserver = new IntersectionObserver(
       }
     });
   },
-  { threshold: 0.1, rootMargin: '0px 0px -60px 0px' }
+  { threshold: 0.08, rootMargin: '0px 0px -60px 0px' }
 );
-
 document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
 /* Trigger hero reveals immediately (above fold) */
-document.querySelectorAll('.hero .reveal').forEach(el => {
+document.querySelectorAll('.hero .reveal, .cl-hero .reveal').forEach(el => {
   el.classList.add('visible');
 });
 
 /* ── Animated counters ── */
-function animateCounter(el, target, duration = 1200) {
+function animateCounter(el, target, duration = 1400) {
   const start = performance.now();
   const update = (now) => {
     const elapsed = now - start;
@@ -52,31 +64,28 @@ const counterObserver = new IntersectionObserver(
   },
   { threshold: 0.5 }
 );
-
 document.querySelectorAll('.stat-num[data-target]').forEach(el => counterObserver.observe(el));
 
 /* ── Smooth active nav link highlight ── */
 const sections = document.querySelectorAll('section[id]');
-const navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
+const navAnchors = document.querySelectorAll('.nav-links a[href^="#"]');
 
 const sectionObserver = new IntersectionObserver(
   (entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
-        navLinks.forEach(link => {
+        navAnchors.forEach(link => {
           link.style.color = link.getAttribute('href') === `#${entry.target.id}`
-            ? 'var(--accent-2)'
-            : '';
+            ? 'var(--accent-2)' : '';
         });
       }
     });
   },
   { rootMargin: '-40% 0px -40% 0px' }
 );
-
 sections.forEach(s => sectionObserver.observe(s));
 
-/* ── Feature card glow on hover ── */
+/* ── Feature/result card glow on hover ── */
 document.querySelectorAll('.feature-card, .result-card').forEach(card => {
   card.addEventListener('mousemove', (e) => {
     const rect = card.getBoundingClientRect();
@@ -87,22 +96,6 @@ document.querySelectorAll('.feature-card, .result-card').forEach(card => {
   });
 });
 
-/* ── Typewriter effect on hero subtitle ── */
-(function typewriter() {
-  const sub = document.querySelector('.hero-sub');
-  if (!sub) return;
-  const text = sub.textContent;
-  sub.textContent = '';
-  let i = 0;
-  const type = () => {
-    if (i < text.length) {
-      sub.textContent += text[i++];
-      setTimeout(type, i < 60 ? 18 : 8);
-    }
-  };
-  setTimeout(type, 600);
-})();
-
 /* ── Parallax on hero glows ── */
 window.addEventListener('mousemove', (e) => {
   const { innerWidth: W, innerHeight: H } = window;
@@ -110,6 +103,15 @@ window.addEventListener('mousemove', (e) => {
   const dy = (e.clientY / H - 0.5) * 20;
   const g1 = document.querySelector('.glow-1');
   const g2 = document.querySelector('.glow-2');
+  const g3 = document.querySelector('.glow-3');
   if (g1) g1.style.transform = `translateX(calc(-50% + ${dx}px)) translateY(${dy}px)`;
   if (g2) g2.style.transform = `translate(${-dx}px, ${-dy}px)`;
+  if (g3) g3.style.transform = `translate(${dx * 0.5}px, ${dy * 0.5}px)`;
 }, { passive: true });
+
+/* ── Mobile nav: close on link click ── */
+document.querySelectorAll('.nav-links a').forEach(link => {
+  link.addEventListener('click', () => {
+    if (navLinks) navLinks.classList.remove('nav-open');
+  });
+});

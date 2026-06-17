@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Changelog — CogniRepo</title>
+  <meta name="description" content="Full release history for CogniRepo — local cognitive infrastructure for AI agents." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- ───── NAV ───── -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <span class="logo-icon">⬡</span>
+      <span>CogniRepo</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html#how-it-works">How it works</a>
+      <a href="index.html#features">Features</a>
+      <a href="index.html#tools">Tools</a>
+      <a href="index.html#recognition">Recognition</a>
+      <a href="changelog.html" class="nav-link-changelog nav-active">Changelog</a>
+      <a href="https://github.com/ashlesh-t/cognirepo" target="_blank" class="btn btn-outline">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.165 6.839 9.489.5.092.682-.217.682-.482 0-.237-.009-.868-.014-1.703-2.782.604-3.369-1.341-3.369-1.341-.454-1.154-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.741 0 .267.18.578.688.48C19.138 20.161 22 16.416 22 12c0-5.523-4.477-10-10-10z"/></svg>
+        GitHub
+      </a>
+    </div>
+    <button class="nav-hamburger" id="navHamburger" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ───── CHANGELOG HERO ───── -->
+<section class="cl-hero">
+  <div class="noise"></div>
+  <div class="grid-bg"></div>
+  <div class="hero-glow glow-1"></div>
+  <div class="cl-hero-inner">
+    <div class="section-label" style="text-align:center; margin-bottom: 16px;">Release History</div>
+    <h1 class="cl-hero-title">Changelog</h1>
+    <p class="cl-hero-sub">Every version, every fix, every improvement — documented in full.</p>
+    <div class="cl-filter-bar" id="clFilterBar">
+      <button class="cl-filter active" data-filter="all">All versions</button>
+      <button class="cl-filter" data-filter="major">Major</button>
+      <button class="cl-filter" data-filter="minor">Minor</button>
+      <button class="cl-filter" data-filter="patch">Patch</button>
+    </div>
+  </div>
+</section>
+
+<!-- ───── CHANGELOG BODY ───── -->
+<div class="cl-layout">
+
+  <!-- Sidebar TOC -->
+  <aside class="cl-sidebar">
+    <div class="cl-sidebar-title">Versions</div>
+    <nav class="cl-toc" id="clToc">
+      <a href="#v1-1-3" class="cl-toc-link">
+        <span class="cl-toc-ver">1.1.3</span>
+        <span class="cl-toc-date">Jun 17</span>
+      </a>
+      <a href="#v1-1-2" class="cl-toc-link">
+        <span class="cl-toc-ver">1.1.2</span>
+        <span class="cl-toc-date">Jun 15</span>
+      </a>
+      <a href="#v1-1-1" class="cl-toc-link">
+        <span class="cl-toc-ver">1.1.1</span>
+        <span class="cl-toc-date">Jun 14</span>
+      </a>
+      <a href="#v1-1-0" class="cl-toc-link">
+        <span class="cl-toc-ver">1.1.0</span>
+        <span class="cl-toc-date">Jun 11</span>
+      </a>
+      <a href="#v1-0-0" class="cl-toc-link">
+        <span class="cl-toc-ver">1.0.0</span>
+        <span class="cl-toc-date">Apr 26</span>
+      </a>
+      <a href="#v0-6-0" class="cl-toc-link">
+        <span class="cl-toc-ver">0.6.0</span>
+        <span class="cl-toc-date">Apr 24</span>
+      </a>
+      <a href="#v0-5-0" class="cl-toc-link">
+        <span class="cl-toc-ver">0.5.0</span>
+        <span class="cl-toc-date">Apr 9</span>
+      </a>
+      <a href="#v0-4-0" class="cl-toc-link">
+        <span class="cl-toc-ver">0.4.0</span>
+        <span class="cl-toc-date">Mar 31</span>
+      </a>
+      <a href="#v0-3-0" class="cl-toc-link">
+        <span class="cl-toc-ver">0.3.0</span>
+        <span class="cl-toc-date">Mar 27</span>
+      </a>
+      <a href="#v0-2-0" class="cl-toc-link">
+        <span class="cl-toc-ver">0.2.0</span>
+        <span class="cl-toc-date">Apr 8</span>
+      </a>
+    </nav>
+  </aside>
+
+  <!-- Entries -->
+  <main class="cl-entries">
+
+    <!-- ── 1.1.3 ── -->
+    <article class="cl-entry reveal" id="v1-1-3" data-semver="patch">
+      <div class="cl-entry-header">
+        <div class="cl-entry-meta">
+          <span class="cl-version-badge cl-patch">v1.1.3</span>
+          <span class="cl-version-label">Latest</span>
+        </div>
+        <time class="cl-date">June 17, 2026</time>
+      </div>
+
+      <div class="cl-changes">
+        <div class="cl-group">
+          <div class="cl-group-label cl-fixed">Fixed</div>
+          <ul class="cl-list">
+            <li>
+              <strong>Benchmark symbol probe on external repos</strong> — <code>_BENCHMARK_SYMBOLS</code> was hardcoded to CogniRepo's own symbols; running against flask/fastapi/celery returned <code>symbol_hit_rate: 0.0</code>. Now samples 5 symbols from the target repo's own AST reverse index via <code>_sample_repo_symbols()</code>.
+              <span class="cl-file">tools/benchmark.py</span>
+            </li>
+            <li>
+              <strong>Benchmark precision golden set ignores repo-specific files</strong> — Now checks for <code>benchmark_golden_{'{repo_name}'}.json</code> first; falls back to generic file if no repo-specific set exists.
+              <span class="cl-file">tools/benchmark.py</span>
+            </li>
+            <li>
+              <strong>manifest.json missing 2 tools</strong> — <code>find_symbol_path</code> and <code>get_service_endpoints</code> were registered via <code>@mcp.tool()</code> but absent from the manifest; tool count was 32, now 34.
+              <span class="cl-file">server/manifest.json</span>
+            </li>
+            <li>
+              <strong>scripts/sync_version.py</strong> — Now also syncs <code>server.json packages[0].version</code> (was leaving it stale).
+            </li>
+            <li>
+              <strong>.env resolved from wrong directory</strong> — <code>load_dotenv()</code> now uses <code>find_dotenv(usecwd=True)</code> so project <code>.env</code> is always loaded from the user's project, not the package source file.
+            </li>
+          </ul>
+        </div>
+        <div class="cl-group">
+          <div class="cl-group-label cl-docs">Docs</div>
+          <ul class="cl-list">
+            <li>
+              <strong>docs/ARCHITECTURE.md</strong> — Corrected retrieval section from "four signals" to 3-signal weighted merge; BM25 role clarified; node and edge types updated to match real code constants.
+            </li>
+            <li>
+              <strong>docs/CONFIGURATION.md</strong> — Rewrote model config example to real four-tier <code>QUICK/STANDARD/COMPLEX/EXPERT</code> registry; corrected storage layout filenames.
+            </li>
+            <li>
+              <strong>docs/CLI_REFERENCE.md</strong> — Added missing commands: <code>setup</code>, <code>migrate-config</code>, <code>ask</code>, <code>benchmark</code>, <code>search-docs</code>, <code>log-episode</code>, <code>history</code>, <code>seed</code>, <code>sessions</code>, <code>watch</code>, <code>user-prefs</code>.
+            </li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- ── 1.1.2 ── -->
+    <article class="cl-entry reveal" id="v1-1-2" data-semver="patch">
+      <div class="cl-entry-header">
+        <div class="cl-entry-meta">
+          <span class="cl-version-badge cl-patch">v1.1.2</span>
+        </div>
+        <time class="cl-date">June 15, 2026</time>
+      </div>
+
+      <div class="cl-changes">
+        <div class="cl-group">
+          <div class="cl-group-label cl-added">Added</div>
+          <ul class="cl-list">
+            <li>
+              <strong>glama.json</strong> — Glama MCP registry descriptor at repo root. All 34 MCP tools listed with <code>inputSchema</code>; includes <code>$schema</code>, <code>name</code>, <code>description</code>, <code>license</code>, <code>homepage</code>, and <code>repository</code> fields for discovery at <a href="https://glama.ai/mcp/servers/ashlesh-t/cognirepo" target="_blank">glama.ai/mcp</a>.
+              <span class="cl-file">glama.json</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- ── 1.1.1 ── -->
+    <article class="cl-entry reveal" id="v1-1-1" data-semver="patch">
+      <div class="cl-entry-header">
+        <div class="cl-entry-meta">
+          <span class="cl-version-badge cl-patch">v1.1.1</span>
+        </div>
+        <time class="cl-date">June 14, 2026</time>
+      </div>
+
+      <div class="cl-changes">
+        <div class="cl-group">
+          <div class="cl-group-label cl-added">Added</div>
+          <ul class="cl-list">
+            <li>
+              <strong>version.yml</strong> — Single source of truth for version, name, description, author, repo URL, and MCP metadata. All code and static artifacts derive from it.
+            </li>
+            <li>
+              <strong>scripts/sync_version.py</strong> — Propagates <code>version.yml</code> → <code>pyproject.toml</code>, <code>server/manifest.json</code>, <code>server.json</code>. Supports <code>--check</code> flag for CI drift detection.
+            </li>
+            <li>
+              <strong>MCP registry entry (server.json)</strong> — <code>$schema</code>, <code>title</code>, <code>repository</code>, and <code>packages[].packageArguments</code> fields added for <a href="https://registry.modelcontextprotocol.io/?q=cognirepo" target="_blank">MCP registry</a> compatibility.
+            </li>
+            <li>
+              <strong>README</strong> — Added <code>mcp-name</code> header, GitHub Stars badge, project banner image, streamlined architecture section.
+            </li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- ── 1.1.0 ── -->
+    <article class="cl-entry reveal" id="v1-1-0" data-semver="minor">
+      <div class="cl-entry-header">
+        <div class="cl-entry-meta">
+          <span class="cl-version-badge cl-minor">v1.1.0</span>
+          <span class="cl-version-label cl-highlight-label">Major Update</span>
+        </div>
+        <time class="cl-date">June 11, 2026</time>
+      </div>
+      <div class="cl-summary">
+        Biggest release since 1.0.0. Install size cut from ~1.5 GB to ~50 MB (no PyTorch/CUDA).
+        34 tools, new <code>get_agent_bootstrap()</code>, behaviour tracking, atomic writes, org rewire, and 25+ bug fixes.
+      </div>
+
+      <div class="cl-changes">
+        <div class="cl-group">
+          <div class="cl-group-label cl-added">Added</div>
+          <ul class="cl-list">
+            <li>
+              <strong>get_agent_bootstrap() MCP tool</strong> — Single-call session start replacing a 4-call sequence. ~300 tokens vs ~900 — massive efficiency gain for agents.
+            </li>
+            <li>
+              <strong>supersede_learning() MCP tool</strong> — Deprecate and replace an outdated memory entry in one call. No more stale knowledge accumulation.
+            </li>
+            <li>
+              <strong>cognirepo org rewire</strong> — Re-runs cross-service CALLS_API detection for every indexed org repo; repairs edges missed when services were indexed in the wrong order.
+            </li>
+            <li>
+              <strong>org_wide_search transparency</strong> — Returns <code>{'{'}{'{'}results, count, repos_searched, repos_skipped{'}'}{'}'}}</code> — missing repos are now visible instead of silently absent.
+            </li>
+            <li>
+              <strong>who_calls coverage honesty</strong> — When static call graph returns ≤2 callers, grep fallback is merged in and a <code>coverage_note</code> warns about dynamic/interface dispatch.
+            </li>
+            <li>
+              <strong>Behaviour tracking</strong> — Opt-in query recording across <code>context_pack</code>, <code>lookup_symbol</code>, <code>who_calls</code>, <code>semantic_search_code</code>, <code>episodic_search</code>. Encrypted when encryption is on. Auto-summarizes interaction style every 10 queries.
+            </li>
+            <li>
+              <strong>Service port auto-detection</strong> — <code>cognirepo init</code> detects <code>server.port</code>, YAML <code>port:</code>, and <code>.env PORT=</code>; surfaced via <code>get_agent_bootstrap</code> child_services.
+            </li>
+            <li>
+              <strong>indexing.unskip_dirs config</strong> — Un-skip default-skipped directories per repo (companion to <code>skip_dirs</code>).
+            </li>
+            <li>
+              <strong>Doctor checks 18–20</strong> — AST index JSON validity, doc-index populated, org CALLS_API edges present. Now validates all 34 registered MCP tools.
+            </li>
+            <li>
+              <strong>queried_symbols + recently_modified_files in session brief</strong> — Replaces the misleading <code>hot_symbols</code> label.
+            </li>
+          </ul>
+        </div>
+
+        <div class="cl-group">
+          <div class="cl-group-label cl-changed">Changed</div>
+          <ul class="cl-list">
+            <li>
+              <strong>pip install cognirepo — ~50 MB (was ~1.5 GB)</strong> — fastembed/ONNX replaces sentence-transformers + PyTorch. No more CUDA/nvidia packages on <code>pip install cognirepo</code>.
+            </li>
+            <li>
+              <strong>org_wide_search</strong> — Marked as PRIMARY cross-repo tool; <code>org_search</code> marked DEPRECATED fallback.
+            </li>
+            <li>
+              <strong>behaviour.json</strong> — Encrypted/decrypted using same Fernet key as <code>graph.pkl</code> when encryption is on.
+            </li>
+          </ul>
+        </div>
+
+        <div class="cl-group">
+          <div class="cl-group-label cl-fixed">Fixed (25+ bugs)</div>
+          <ul class="cl-list">
+            <li>
+              <strong>Encryption flag read from wrong repo</strong> — <code>get_storage_config()</code> was resolving <code>.cognirepo/config.json</code> relative to bare CWD; 76k-node kubernetes graph reported 0 nodes on load (silent empty graph bug).
+            </li>
+            <li>
+              <strong>Segfault at end of large-repo indexing</strong> — chromadb 1.5.8 Rust core hits infinite recursion on large stores. Fix: doc ingestion now runs in isolated subprocess; crash-evidence self-heal with <code>.opening</code> sentinel and automatic quarantine.
+            </li>
+            <li>
+              <strong>context_pack empty on Kubernetes-style repos</strong> — <code>staging/</code> removed from default skip dirs (holds real first-party source in k8s).
+            </li>
+            <li>
+              <strong>AST index corruption on large repos</strong> — Writes are now atomic (tmp + <code>os.replace</code> + fsync). Corrupt files renamed <code>.corrupt</code> and self-heal on load.
+            </li>
+            <li>
+              <strong>Subgraph memory blowup</strong> — Bounded BFS (hub nodes with degree > 500 skipped). Responses capped at ~30k chars. A single <code>subgraph(depth=3)</code> can no longer inflate RSS past the circuit-breaker limit.
+            </li>
+            <li>
+              <strong>Cross-process memory freshness</strong> — <code>LocalVectorDB</code> reloads FAISS index + metadata when another process wrote them (mtime check before searches). Long-lived MCP servers no longer serve stale snapshots.
+            </li>
+            <li>
+              <strong>Go structs/interfaces missing from index</strong> — <code>type_spec</code> added to tree-sitter class types; <code>architecture_overview</code> now shows <code>Scheduler</code>, <code>Kubelet</code> etc. for Go repos.
+            </li>
+            <li>
+              <strong>fastembed migration</strong> — Removed all <code>model.encode()</code> calls across 11 files; replaced with <code>model.embed()</code> generator API.
+            </li>
+            <li>
+              <strong>Memory duplicates</strong> — <code>store_memory</code> and learning store dedupe identical (whitespace-normalized) text.
+            </li>
+            <li>
+              <strong>BFS O(n) queue</strong> — <code>list.pop(0)</code> → <code>collections.deque.popleft()</code> in 3 locations.
+            </li>
+            <li>
+              <strong>context_pack response shape</strong> — Always returns <code>{'{'}{'{'}query, status, token_count, sections, truncated{'}'}{'}'}}</code>; no more 3 different shapes.
+            </li>
+            <li>And 15+ more fixes — see <a href="https://github.com/ashlesh-t/cognirepo/blob/main/CHANGELOG.md" target="_blank">full CHANGELOG on GitHub</a>.</li>
+          </ul>
+        </div>
+
+        <div class="cl-group">
+          <div class="cl-group-label cl-docs">Docs</div>
+          <ul class="cl-list">
+            <li><strong>docs/MCP_TOOLS.md</strong> — All 34 tools documented.</li>
+            <li><strong>MANUAL_TEST_SUITE.md</strong> — 39-test manual test suite with prompts and result blocks.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- ── 1.0.0 ── -->
+    <article class="cl-entry reveal" id="v1-0-0" data-semver="major">
+      <div class="cl-entry-header">
+        <div class="cl-entry-meta">
+          <span class="cl-version-badge cl-major">v1.0.0</span>
+          <span class="cl-version-label cl-stable-label">Stable Release</span>
+        </div>
+        <time class="cl-date">April 26, 2026</time>
+      </div>
+      <div class="cl-summary">
+        First stable release. Production-ready, <code>Development Status: 5 - Production/Stable</code>. 32 MCP tools, CI pipeline, external benchmark validation, multi-agent support.
+      </div>
+
+      <div class="cl-changes">
+        <div class="cl-group">
+          <div class="cl-group-label cl-added">Added</div>
+          <ul class="cl-list">
+            <li><strong>cognirepo setup</strong> — One-command onboarding: init + index + writes MCP configs for Claude, Cursor, VS Code.</li>
+            <li><strong>get_last_context() / get_session_brief()</strong> — Resume full session state in &lt;1s. New agent picks up mid-thought from where the previous stopped.</li>
+            <li><strong>repo_path parameter on all 32 MCP tools</strong> — Single server process serves multiple repos without cross-repo data leaks.</li>
+            <li><strong>_repo_ctx() context manager</strong> — Thread-safe per-call repo scope switching via ContextVar.</li>
+            <li><strong>Idle resource eviction</strong> — Evicts embedding model, KnowledgeGraph, ASTIndexer after configurable idle TTL (default 10 min); frees ~400 MB+.</li>
+            <li><strong>GET /status/detailed REST endpoint</strong> — Full diagnostics JSON (uptime, FAISS size, graph stats, circuit breaker).</li>
+            <li><strong>Grafana dashboard</strong> — Pre-built Grafana 10 dashboard (HTTP rate, latency p50/p95, FAISS vectors, graph nodes/edges) at <code>deploy/grafana/cognirepo.json</code>.</li>
+            <li><strong>precision@k benchmark</strong> — External repo golden sets for flask, fastapi, celery, ansible.</li>
+            <li><strong>CI workflow</strong> — pytest on Python 3.11 and 3.12; bootstraps <code>.cognirepo</code> index before suite; <code>--cov-fail-under=50</code>.</li>
+            <li><strong>Cursor MDC rules</strong> — <code>.cursor/rules/cognirepo.mdc</code> with <code>alwaysApply: true</code>, session-start sequence, NEVER directives.</li>
+            <li><strong>VS Code MCP config</strong> — <code>.vscode/mcp.json</code> for VS Code / GitHub Copilot integration.</li>
+          </ul>
+        </div>
+        <div class="cl-group">
+          <div class="cl-group-label cl-changed">Changed</div>
+          <ul class="cl-list">
+            <li><strong>Install size ~75% smaller</strong> — <code>anthropic</code>, <code>google-generativeai</code>, <code>openai</code> moved to <code>[providers]</code> optional extra.</li>
+            <li><strong>cognirepo doctor exit codes</strong> — <code>0</code>=healthy, <code>1</code>=warnings only, <code>2</code>=any error.</li>
+            <li><strong>publish.yml</strong> — Migrated to OIDC trusted publishing; <code>wheel-smoke</code> job added between build and publish.</li>
+          </ul>
+        </div>
+        <div class="cl-group">
+          <div class="cl-group-label cl-fixed">Fixed</div>
+          <ul class="cl-list">
+            <li><strong>org_graph.py concurrent writes</strong> — <code>_org_lock()</code> using <code>~/.cognirepo/org_graph.lock</code>; Fernet encrypt/decrypt on load/save.</li>
+            <li><strong>lookup_symbol(include_org=True) thread-safety</strong> — Replaced process-wide globals with <code>_CTX_DIR.set()</code> / <code>_CTX_DIR.reset()</code> ContextVar pattern.</li>
+            <li><strong>Concurrent cache miss amplification</strong> — <code>_IN_FLIGHT</code> dict + <code>threading.Event</code> dedup; N concurrent misses → 1 retrieve call.</li>
+            <li><strong>Test suite</strong> — 702 passed, 14 skipped, 2 xfailed, 0 failures. All cross-contamination eliminated.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- ── 0.6.0 ── -->
+    <article class="cl-entry reveal" id="v0-6-0" data-semver="minor">
+      <div class="cl-entry-header">
+        <div class="cl-entry-meta">
+          <span class="cl-version-badge cl-minor">v0.6.0</span>
+        </div>
+        <time class="cl-date">April 24, 2026</time>
+      </div>
+
+      <div class="cl-changes">
+        <div class="cl-group">
+          <div class="cl-group-label cl-added">Added</div>
+          <ul class="cl-list">
+            <li><strong>Cross-repository discovery and retrieval</strong> — Query symbols and context from other repos in the same local organization.</li>
+            <li><strong>Project-scoped shared memory</strong> — Hierarchical organization/project structure with shared FAISS stores.</li>
+            <li><strong>Local hierarchical summarization</strong> — Zero-API tree-based summaries of files, directories, and the entire repository.</li>
+            <li><strong>.env seeded on cognirepo init</strong> — <code>.env.example</code> shipped as package data and copied to <code>.env</code> on first init.</li>
+          </ul>
+        </div>
+        <div class="cl-group">
+          <div class="cl-group-label cl-fixed">Fixed</div>
+          <ul class="cl-list">
+            <li><strong>Tree-sitter decorators and tags</strong> — <code>_walk_ts</code> now extracts decorator names for FUNCTION and CLASS nodes. Previously <code>@property</code>, <code>@classmethod</code>, <code>@app.route</code> were silently dropped.</li>
+            <li><strong>INHERITS edges</strong> — CLASS nodes now populate <code>bases</code>. <code>EdgeType.INHERITS</code> edges correctly written to knowledge graph for the first time.</li>
+            <li><strong>CONSTANT / VARIABLE / TYPED_FIELD / LAMBDA absent from default index</strong> — <code>_parse_file</code> now runs stdlib-ast after tree-sitter for Python files and merges results.</li>
+            <li><strong>Arrow functions and const foo = () =&gt; ...</strong> — Added <code>arrow_function</code> and <code>function_signature</code> to <code>_TS_FUNCTION_TYPES</code>; JS/TS arrow-function assignments captured by variable name.</li>
+            <li><strong>Stale graph nodes on re-index</strong> — <code>index_file()</code> now calls <code>graph.remove_file_nodes(rel_path)</code> before re-parsing; deleted or renamed symbols no longer accumulate as orphan nodes.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- ── 0.5.0 ── -->
+    <article class="cl-entry reveal" id="v0-5-0" data-semver="minor">
+      <div class="cl-entry-header">
+        <div class="cl-entry-meta">
+          <span class="cl-version-badge cl-minor">v0.5.0</span>
+        </div>
+        <time class="cl-date">April 9, 2026</time>
+      </div>
+
+      <div class="cl-changes">
+        <div class="cl-group">
+          <div class="cl-group-label cl-added">Added</div>
+          <ul class="cl-list">
+            <li><strong>Zero-API QUICK-tier resolver</strong> — <code>orchestrator/model_adapters/local_adapter.py</code>. Raises <code>NoLocalAnswer</code> to promote queries to STANDARD. Provider fallback chain with retry on <code>UNAVAILABLE</code>/<code>DEADLINE_EXCEEDED</code>.</li>
+            <li><strong>AgentRegistry + Rich agents panel</strong> — Thread-safe <code>AgentRegistry</code>, <code>SubAgent</code> dataclass, <code>render_agents_panel()</code> Rich panel, streaming at 10 Hz.</li>
+            <li><strong>/agents slash command</strong> — Lists sub-agent sessions, supports <code>cancel &lt;id&gt;</code>. <code>/status</code> shows active sub-agents when multi-agent is enabled.</li>
+            <li><strong>cognirepo migrate-config</strong> — Renames legacy tier keys in <code>config.json</code> in-place with <code>.bak</code> backup.</li>
+          </ul>
+        </div>
+        <div class="cl-group">
+          <div class="cl-group-label cl-changed">Changed</div>
+          <ul class="cl-list">
+            <li><strong>Classifier tier names</strong> — FAST→STANDARD, BALANCED→COMPLEX, DEEP→EXPERT. Old keys in <code>config.json</code> raise <code>ConfigMigrationError</code>.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- ── 0.4.0 ── -->
+    <article class="cl-entry reveal" id="v0-4-0" data-semver="minor">
+      <div class="cl-entry-header">
+        <div class="cl-entry-meta">
+          <span class="cl-version-badge cl-minor">v0.4.0</span>
+        </div>
+        <time class="cl-date">March 31, 2026</time>
+      </div>
+
+      <div class="cl-changes">
+        <div class="cl-group">
+          <div class="cl-group-label cl-added">Added</div>
+          <ul class="cl-list">
+            <li><strong>Rich REPL facelift</strong> — <code>RichUI</code> with panels, syntax highlighting, and <code>StdlibUI</code> fallback.</li>
+            <li><strong>Embedded docs FAISS index</strong> — <code>cli/docs_index.py</code>: markdown chunking, mtime-based staleness, confidence threshold 0.6. CogniRepo usage questions routed to QUICK tier.</li>
+            <li><strong>CLI config file</strong> — <code>~/.cognirepo/cli_config.toml</code>: <code>[ui]</code>, <code>[model]</code>, <code>[session]</code> sections. Session persistence: auto-save on every exchange. <code>/save</code>, <code>/load</code>, <code>/index-repo</code> slash commands.</li>
+            <li><strong>Zero-friction init</strong> — Cursor (<code>.cursor/mcp.json</code>) and VS Code (<code>.vscode/mcp.json</code>) auto-config generated by <code>cognirepo init</code>.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- ── 0.3.0 ── -->
+    <article class="cl-entry reveal" id="v0-3-0" data-semver="minor">
+      <div class="cl-entry-header">
+        <div class="cl-entry-meta">
+          <span class="cl-version-badge cl-minor">v0.3.0</span>
+        </div>
+        <time class="cl-date">March 27, 2026</time>
+      </div>
+
+      <div class="cl-changes">
+        <div class="cl-group">
+          <div class="cl-group-label cl-added">Added</div>
+          <ul class="cl-list">
+            <li><strong>cognirepo doctor</strong> — Health checks with verbose output, exit codes (0=healthy, 1=warnings, 2=errors).</li>
+            <li><strong>Encryption at rest</strong> — Fernet AES-128-CBC, secrets stored in OS keychain.</li>
+            <li><strong>CI security gates</strong> — Bandit (HIGH severity), TruffleHog (verified secrets), Trivy (CRITICAL/HIGH CVEs), Snyk (CRITICAL dep vulnerabilities).</li>
+            <li><strong>LICENSE, NOTICE, CONTRIBUTING.md, CODE_OF_CONDUCT.md, SECURITY.md</strong> — Full open-source compliance documentation.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- ── 0.2.0 ── -->
+    <article class="cl-entry reveal" id="v0-2-0" data-semver="patch">
+      <div class="cl-entry-header">
+        <div class="cl-entry-meta">
+          <span class="cl-version-badge cl-patch">v0.2.0</span>
+        </div>
+        <time class="cl-date">April 8, 2026</time>
+      </div>
+
+      <div class="cl-changes">
+        <div class="cl-group">
+          <div class="cl-group-label cl-fixed">Fixed</div>
+          <ul class="cl-list">
+            <li><strong>episodic_search ModuleNotFoundError</strong> — Declared <code>rank-bm25&gt;=0.2.2</code> as hard dependency in <code>pyproject.toml</code>.</li>
+            <li><strong>stdout pollution</strong> — Removed <code>print()</code> from MCP-critical modules; replaced with <code>logger.debug</code>. Added CI guard <code>scripts/check_no_stdout_pollution.py</code>.</li>
+            <li><strong>--project-dir and COGNIREPO_DIR not honoured</strong> — <code>orchestrator/session.py</code> no longer captures session path at module-load time; all path resolution lazy via <code>config.paths.get_path()</code>.</li>
+            <li><strong>cron/prune_memory.py FAISS rebuild</strong> — Writes to configured project path instead of hard-coded relative <code>./vector_db/</code>.</li>
+          </ul>
+        </div>
+        <div class="cl-group">
+          <div class="cl-group-label cl-added">Added</div>
+          <ul class="cl-list">
+            <li><strong>COGNIREPO_GLOBAL_DIR env var</strong> — Redirect global storage (test isolation + containers).</li>
+            <li><strong>Multi-platform smoke tests</strong> — Ubuntu / macOS / Windows × Python 3.11/3.12.</li>
+            <li><strong>All 26 API tests passing</strong> — Fixed auth_headers fixture; removed silent skips.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <div class="cl-bottom-cta reveal">
+      <p>Want the complete diff? View the raw CHANGELOG on GitHub.</p>
+      <a href="https://github.com/ashlesh-t/cognirepo/blob/main/CHANGELOG.md" target="_blank" class="btn btn-outline">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.165 6.839 9.489.5.092.682-.217.682-.482 0-.237-.009-.868-.014-1.703-2.782.604-3.369-1.341-3.369-1.341-.454-1.154-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.741 0 .267.18.578.688.48C19.138 20.161 22 16.416 22 12c0-5.523-4.477-10-10-10z"/></svg>
+        Full CHANGELOG on GitHub
+      </a>
+    </div>
+
+  </main>
+</div>
+
+<!-- ───── FOOTER ───── -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-left">
+      <span class="nav-logo">
+        <span class="logo-icon">⬡</span>
+        CogniRepo
+      </span>
+      <span class="footer-copy">MIT · Built by <a href="https://github.com/ashlesh-t" target="_blank">ashlesh-t</a> · v1.1.3</span>
+    </div>
+    <div class="footer-links-group">
+      <div class="footer-col">
+        <div class="footer-col-label">Project</div>
+        <a href="https://github.com/ashlesh-t/cognirepo" target="_blank">GitHub</a>
+        <a href="https://github.com/ashlesh-t/cognirepo/issues" target="_blank">Issues</a>
+        <a href="https://pypi.org/project/cognirepo/" target="_blank">PyPI</a>
+        <a href="changelog.html">Changelog</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-label">Listed on</div>
+        <a href="https://glama.ai/mcp/servers/ashlesh-t/cognirepo" target="_blank">Glama MCP</a>
+        <a href="https://registry.modelcontextprotocol.io/?q=cognirepo" target="_blank">MCP Registry</a>
+        <a href="https://www.pulsemcp.com/servers/ashlesh-t-cognirepo" target="_blank">PulseMCP</a>
+        <a href="https://policylayer.com/tools/ashlesh-t-cognirepo/episodic-search" target="_blank">PolicyLayer</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/changelog.js"></script>
+</body>
+</html>
